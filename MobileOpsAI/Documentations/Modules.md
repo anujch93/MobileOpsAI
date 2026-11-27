@@ -1,0 +1,2 @@
+#  Folder and module responsibilities
+
