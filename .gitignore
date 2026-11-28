@@ -1,0 +1,14 @@
+# macOS & Xcode
+.DS_Store
+build/
+DerivedData/
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcuserstate
+*.xcuserdatad/
+
+# Dependency managers
+.build/
+Pods/

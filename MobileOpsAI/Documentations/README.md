@@ -1,7 +1,7 @@
-
+# Git URL-> https://github.com/anujch93/MobileOpsAI.git
+---
 #  MobileOps AI – Intelligent Incident & API Debugging Assistant
 ---
-
 - An AI-powered developer productivity application built using Swift, SwiftUI, Python, LLM APIs, MCP (Model Context Protocol), and Agentic AI.
 - MobileOps AI helps developers investigate application incidents, debug REST APIs, analyze logs, identify potential root causes, and generate troubleshooting recommendations using AI-powered agents.
 
@@ -61,5 +61,4 @@ The application uses a modular iOS architecture backed by a Python-based AI orch
 - Multi-agent orchestration.
 - Token usage management.
 - Context window management.
-- Human-in-the-loop approval.
-- Error handling and recovery.
+- Human-in-the-loop approval.Error handling and recovery.
