@@ -2,25 +2,25 @@
 ---
 
 
-The application follows a feature-based Modular Clean Architecture.
-
-# Architectural Layers
+MobileOps AI will follow Modular Clean Architecture with MVVM and Coordinator-based navigation.
+# iOS Architecture
 ---
+# Layers
 
-# Presentation Layer
+### Presentation Layer: 
 
 - SwiftUI Views
-- Observable ViewModels
-- Feature Coordinators
+-  ViewModels
+-  Navigation/Coordinators
 
-# Domain Layer
+### Domain Layer: 
 
 - Business entities/Models
-- Repository protocols
 - Use cases
+- Repository protocols
 - Business rules
 
-# Data Layer
+### Data Layer: 
 
 - Repository implementations
 - Remote data sources
