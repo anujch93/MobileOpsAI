@@ -11,6 +11,7 @@
     ],
   },
   "files": [
+    { "kind": "folder", "path": "Documentations", "target-membership": [ "MobileOpsAI" ] },
     { "kind": "folder", "path": "MobileOpsAI", "target-membership": [ "MobileOpsAI" ] },
     { "kind": "folder", "path": "MobileOpsAIUITests", "target-membership": [ "MobileOpsAIUITests" ] },
     { "kind": "folder", "path": "MobileOpsAITests", "target-membership": [ "MobileOpsAITests" ] },
@@ -47,6 +48,7 @@
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "IPHONEOS_DEPLOYMENT_TARGET": "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
