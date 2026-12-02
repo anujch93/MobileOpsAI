@@ -2,13 +2,34 @@
 ---
 
 # App
+---
 
 Application entry point and root tab container.
 # Navigation 
+---
 
-Defines application tab identifiers and navigation-related configuration.
+Contains application navigation-related types and configuration.
+# Core
+---
+Contains shared technical infrastructure and cross-cutting capabilities.
+
+1. Networking: HTTP communication infrastructure.
+2. Persistence: Data persistence infrastructure.
+3. ErrorHandling: Shared error-handling abstractions.
+4. Utilities: Technical utilities.
+5. Extensions: Shared extensions.
+
+# Shared
+---
+
+Contains reusable components and types shared across features.
+
+1. Models: Shared models where appropriate.
+2. UI: Reusable SwiftUI UI primitives.
+3. Components: Reusable UI components.
 
 # Features
+---
 
 1. **Dashboard**: Application overview.
 2. **Assistant**: AI-powered investigation interface.
@@ -17,7 +38,16 @@ Defines application tab identifiers and navigation-related configuration.
 
 
 # M1 implementation
+---
 
 The initial application uses a single Xcode application target, grouped by feature. Independent Swift Packages will be introduced as architectural boundaries are established.
 
 Each tab currently owns its own NavigationStack.
+
+# M2 Implementation
+---
+1. Organized feature presentation files.
+2. Introduced Core and Shared folder boundaries.
+3. Created a reusable FeaturePlaceholderView.
+4. Retained the existing four-tab application shell.
+5. Each feature maintains its own NavigationStack.

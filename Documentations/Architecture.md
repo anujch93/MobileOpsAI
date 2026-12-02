@@ -8,12 +8,14 @@ MobileOps AI will follow Modular Clean Architecture with MVVM and Coordinator-ba
 # Layers
 
 ### Presentation Layer: 
+> Responsible for UI state, user interaction and presentation logic.
 
 - SwiftUI Views
 -  ViewModels
 -  Navigation/Coordinators
 
 ### Domain Layer: 
+> Responsible for feature business rules and contracts independent of UI and infrastructure.
 
 - Business entities/Models
 - Use cases
@@ -21,6 +23,7 @@ MobileOps AI will follow Modular Clean Architecture with MVVM and Coordinator-ba
 - Business rules
 
 ### Data Layer: 
+> Responsible for retrieving, transforming and persisting feature data.
 
 - Repository implementations
 - Remote data sources
@@ -39,4 +42,14 @@ MobileOps AI will follow Modular Clean Architecture with MVVM and Coordinator-ba
 - Testability and extensibility.
 - Minimal coupling between features.
 
+# Planned Architectural Evolution
+---
+
+- Coordinator-based navigation.
+- Dependency injection and application composition.
+- Domain and Data layers for feature implementations.
+- Networking and persistence infrastructure.
+- LLM integration.
+- MCP client and tools.
+- Agent orchestration.
 
