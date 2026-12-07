@@ -9,50 +9,86 @@ import SwiftUI
 
 struct MainTabView: View {
     
-    @State private var selectedTab: AppTab = .dashboard
+    @Environment(AppCoordinator.self) private var coordinator
+    
+    private var selectedTabBinding: Binding<AppTab> {
+        Binding(
+            get: { coordinator.selectedTab },
+            set: { coordinator.selectedTab($0) }
+        )
+    }
     
     var body: some View {
-        TabView(selection: $selectedTab) {
+        TabView(selection: selectedTabBinding) {
             
-            DashboardView()
-                .tabItem {
-                    Label(
-                        AppTab.dashboard.title,
-                        systemImage: AppTab.dashboard.systemImage
-                    )
-                }
-                .tag(AppTab.dashboard)
+            NavigationStack(
+                path: coordinator.coordinator(for: .dashboard).pathBinding
+            ){
+                DashboardView()
+                    .navigationDestination(for: AppRoute.self) { route in
+                        AppRouteDestinationView(route: route)
+                    }
+            }
+            .tabItem {
+                Label (
+                    AppTab.dashboard.title,
+                    systemImage: AppTab.dashboard.systemImage
+                )
+            }
+            .tag(AppTab.dashboard)
             
-            AssistantView()
-                .tabItem {
-                    Label (
-                        AppTab.assistant.title,
-                        systemImage: AppTab.assistant.systemImage
-                    )
-                }
-                .tag(AppTab.assistant)
+            NavigationStack(
+                path: coordinator.coordinator(for: .assistant).pathBinding
+            ) {
+                AssistantView()
+                    .navigationDestination(for: AppRoute.self) { route in
+                        AppRouteDestinationView(route: route)
+                    }
+            }
+            .tabItem {
+                Label(
+                    AppTab.assistant.title,
+                    systemImage: AppTab.assistant.systemImage
+                )
+            }
+            .tag(AppTab.assistant)
             
-            APIDebuggerView()
-                .tabItem {
-                    Label (
-                        AppTab.apiDebugger.title,
-                        systemImage: AppTab.apiDebugger.systemImage
-                    )
-                }
-                .tag(AppTab.apiDebugger)
+            NavigationStack(
+                path: coordinator.coordinator(for: .apiDebugger).pathBinding
+            ) {
+                APIDebuggerView()
+                    .navigationDestination(for: AppRoute.self) { route in
+                        AppRouteDestinationView(route: route)
+                    }
+            }
+            .tabItem {
+                Label(
+                    AppTab.apiDebugger.title,
+                    systemImage: AppTab.apiDebugger.systemImage
+                )
+            }
+            .tag(AppTab.apiDebugger)
             
-            IncidentsView()
-                .tabItem {
-                    Label (
-                        AppTab.incidents.title,
-                        systemImage: AppTab.incidents.systemImage
-                    )
-                }
-                .tag(AppTab.incidents)
+            NavigationStack(
+                path: coordinator.coordinator(for: .incidents).pathBinding
+            ) {
+                IncidentsView()
+                    .navigationDestination(for: AppRoute.self) { route in
+                        AppRouteDestinationView(route: route)
+                    }
+            }
+            .tabItem {
+                Label(
+                    AppTab.incidents.title,
+                    systemImage: AppTab.incidents.systemImage
+                )
+            }
+            .tag(AppTab.incidents)
         }
     }
 }
 
 #Preview {
     MainTabView()
+        .environment(AppCoordinator())
 }

@@ -10,17 +10,28 @@ import SwiftUI
 struct AssistantView: View {
     
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 20) {
             FeaturePlaceholderView(
                 icon: "bubble.left.and.bubble.right",
                 title: "AI Assistant",
                 message: "AI-powered investigations and troubleshooting."
             )
-            .navigationTitle("Assistant")
+            
+            NavigationLink(
+                "Start Investigation",
+                value: AppRoute.assistantConversation
+            )
+            .buttonStyle(.borderedProminent)
         }
+        .navigationTitle("Assistant")
     }
 }
 
 #Preview {
-    AssistantView()
+    NavigationStack {
+        AssistantView()
+            .navigationDestination(for: AppRoute.self) { route in
+                AppRouteDestinationView(route: route)
+            }
+    }
 }

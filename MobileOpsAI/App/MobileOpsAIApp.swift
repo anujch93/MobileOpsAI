@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct MobileOpsAIApp: App {
+    
+    @State private var container = AppContainer()
+    
     var body: some Scene {
         WindowGroup {
             MainTabView()
+                .environment(container.appCoordinator)
         }
     }
 }

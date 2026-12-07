@@ -53,3 +53,32 @@ MobileOps AI will follow Modular Clean Architecture with MVVM and Coordinator-ba
 - MCP client and tools.
 - Agent orchestration.
 
+# Navigation Architecture 
+---
+
+The application uses a lightweight Coordinator pattern built on SwiftUI NavigationStack.
+
+```
+### AppCoordinator
+- Owns selected tab state.
+- Creates and provides tab-specific coordinators.
+
+### TabCoordinator
+- Maintains an independent NavigationPath per tab.
+- Supports push and pop-to-root operations.
+
+### AppRoute
+- Defines strongly typed navigation destinations.
+
+### Navigation Flow
+MobileOpsAIApp → AppContainer → AppCoordinator → TabCoordinator → NavigationStack
+
+## Dependency Injection
+- AppContainer acts as the application composition root.
+
+- It creates the AppCoordinator and exposes it through the SwiftUI
+environment.
+
+- Future networking clients, repositories and services will be
+created and connected through this container.
+```

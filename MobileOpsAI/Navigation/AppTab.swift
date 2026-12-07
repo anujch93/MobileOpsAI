@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum AppTab: Hashable {
+enum AppTab: Hashable, CaseIterable {
     case dashboard
     case assistant
     case apiDebugger

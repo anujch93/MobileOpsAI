@@ -10,17 +10,29 @@ import SwiftUI
 struct IncidentsView: View {
     
     var body: some View {
-        NavigationStack {
+        
+        VStack(spacing: 20) {
             FeaturePlaceholderView(
                 icon: "exclamationmark.triangle",
                 title: "Incidents",
                 message: "Review and investigate application incidents."
             )
-            .navigationTitle("Incidents")
+            
+            NavigationLink(
+                "View Sample Incident",
+                value: AppRoute.incidentDetail(UUID())
+            )
+            .buttonStyle(.borderedProminent)
         }
+        .navigationTitle("Incidents")
     }
 }
 
 #Preview {
-    IncidentsView()
+    NavigationStack{
+        IncidentsView()
+            .navigationDestination(for: AppRoute.self) { route in
+                AppRouteDestinationView(route: route)
+            }
+    }
 }

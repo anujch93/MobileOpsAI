@@ -52,5 +52,28 @@ final class MobileOpsAIUITests: XCTestCase {
         tabBar.buttons["Dashboard"].tap()
         XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 2))
     }
+    
+    func testAssistantNavigation() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["Assistant"].tap()
+        app.buttons["Start Investigation"].tap()
+        XCTAssertTrue(app.navigationBars["Investigation"].exists)
+    }
+    
+    func testAPIDebuggerNavigation() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["API Debugger"].tap()
+        app.buttons["Create API Request"].tap()
+        XCTAssertTrue(app.navigationBars["Request Details"].exists)
+    }
+    
+    func testIncidentNavigation() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["Incidents"].tap()
+        app.buttons["View Sample Incident"].tap()
+        XCTAssertTrue(app.navigationBars["Incident Details"].exists)
+    }
 }
-

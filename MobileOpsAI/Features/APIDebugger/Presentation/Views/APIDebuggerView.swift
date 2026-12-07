@@ -8,18 +8,31 @@
 import SwiftUI
 
 struct APIDebuggerView: View {
+    
     var body: some View {
-        NavigationStack {
+        
+        VStack(spacing: 20) {
             FeaturePlaceholderView(
                 icon: "terminal",
                 title: "API Debugger",
                 message: "Execute REST APIs and inspect responses."
             )
-            .navigationTitle("API Debugger")
+            
+            NavigationLink(
+                "Create API Request",
+                value: AppRoute.apiRequestDetail
+            )
+            .buttonStyle(.borderedProminent)
         }
+        .navigationTitle("API Debugger")
     }
 }
 
 #Preview {
-    APIDebuggerView()
+    NavigationStack {
+        APIDebuggerView()
+            .navigationDestination(for: AppRoute.self) { route in
+                AppRouteDestinationView(route: route)
+            }
+    }
 }
