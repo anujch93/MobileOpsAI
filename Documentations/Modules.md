@@ -51,3 +51,10 @@ Each tab currently owns its own NavigationStack.
 3. Created a reusable FeaturePlaceholderView.
 4. Retained the existing four-tab application shell.
 5. Each feature maintains its own NavigationStack.
+
+# M4 Implementation
+---
+
+Objective: Build a reusable, testable HTTP networking layer using Swift 6 and Swift Concurrency.
+
+Expected outcome: A configurable API client, request abstraction, HTTP error handling, dependency injection and unit tests.
