@@ -58,3 +58,4 @@ Each tab currently owns its own NavigationStack.
 Objective: Build a reusable, testable HTTP networking layer using Swift 6 and Swift Concurrency.
 
 Expected outcome: A configurable API client, request abstraction, HTTP error handling, dependency injection and unit tests.
+
