@@ -10,13 +10,13 @@ import Foundation
 
 struct MockHTTPClient: HTTPClient {
     
-    private let responseData: Data
+    private let response: HTTPResponse
     
-    init(responseData: Data) {
-        self.responseData = responseData
+    init(response: HTTPResponse) {
+        self.response = response
     }
     
-    func data(for request: URLRequest) async throws -> Data {
-        responseData
+    func send(_ request: URLRequest) async throws -> HTTPResponse {
+        response
     }
 }

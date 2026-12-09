@@ -17,7 +17,8 @@ struct URLSessionHTTPClient: HTTPClient {
         self.session = session
     }
     
-    func data(for request: URLRequest) async throws -> Data {
+    func send(_ request: URLRequest) async throws -> HTTPResponse {
+        let startTime = Date()
         
         do {
             let (data, response) = try await session.data(for: request)
@@ -26,11 +27,20 @@ struct URLSessionHTTPClient: HTTPClient {
                 throw APIError.invalidResponse
             }
             
-            guard (200...209).contains(httpResponse.statusCode) else {
-                throw APIError.httpStatus(httpResponse.statusCode)
+            let duration = Date().timeIntervalSince(startTime)
+            
+            let headers = httpResponse.allHeaderFields.reduce(
+                into: [String: String]()
+            ) { result, entry in
+                result[String(describing: entry.key)] = String(describing: entry.value)
             }
             
-            return data
+            return HTTPResponse(
+                data: data,
+                statusCode: httpResponse.statusCode,
+                headers: headers,
+                duration: duration
+            )
             
         } catch let error as APIError {
             throw error

@@ -22,28 +22,46 @@ struct APIClient: Sendable {
         self.httpClient = httpClient
     }
     
+    // MARK:- Typed API Request
+    
     func send<Response: Decodable & Sendable>(
         _ apiRequest: APIRequest<Response>
     ) async throws -> Response {
         
         let urlRequest = try makeURLRequest(from: apiRequest)
-        let data = try await httpClient.data(for: urlRequest)
+        let response = try await httpClient.send(urlRequest)
         
+        guard (200...299).contains(response.statusCode) else {
+            throw APIError.httpStatus(response.statusCode)
+        }
+                
         do {
             let decoder = JSONDecoder()
             decoder.keyDecodingStrategy = .convertFromSnakeCase
-            return try decoder.decode(Response.self, from: data)
+            return try decoder.decode(Response.self, from: response.data)
         } catch {
             throw APIError.decoding(error.localizedDescription)
         }
     }
     
+    // MARK:- Raw API Request
+    
+    func executeRaw(_ request: URLRequest) async throws -> HTTPResponse {
+        try await httpClient.send(request)
+    }
+    
+    // MARK:- Request Builder
+    
     private func makeURLRequest<Response>(
         from apiRequest: APIRequest<Response>
     ) throws -> URLRequest {
         
+        let normalizePath = apiRequest.path.hasPrefix("/")
+        ? String(apiRequest.path.dropFirst())
+        : apiRequest.path
+        
         let endpointURL = configuration.baseURL
-            .appending(path: apiRequest.path)
+            .appending(path: normalizePath)
         
         guard var components = URLComponents(
             url: endpointURL,

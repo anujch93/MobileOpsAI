@@ -22,9 +22,18 @@ final class APIClientTests: XCTestCase {
                 "body": "Testing networking layer"
             }
             """
-        let mockData = Data(json.utf8)
+        //let mockData = Data(json.utf8)
         
-        let mockHTTPClient = MockHTTPClient(responseData: mockData)
+        let mockResponse = HTTPResponse(
+            data: Data(json.utf8),
+            statusCode: 200,
+            headers: ["Content-Type": "application/json"],
+            duration: 0.15
+        )
+        
+        let mockHTTPClient = MockHTTPClient(
+            response: mockResponse
+        )
         
         let request = APIRequest<TestPost>(
             path: "/post/1"

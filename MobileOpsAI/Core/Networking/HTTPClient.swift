@@ -16,5 +16,5 @@ import Foundation
  */
 
 protocol HTTPClient: Sendable {
-    func data(for request: URLRequest) async throws -> Data
+    func send(_ request: URLRequest) async throws -> HTTPResponse
 }
