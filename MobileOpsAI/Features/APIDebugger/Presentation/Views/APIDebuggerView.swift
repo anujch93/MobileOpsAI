@@ -9,30 +9,43 @@ import SwiftUI
 
 struct APIDebuggerView: View {
     
+    @State private var viewModel: APIDebuggerViewModel
+    
+    init(apiClient: APIClient) {
+        _viewModel = State(
+            initialValue: APIDebuggerViewModel(
+                apiClient: apiClient
+            )
+        )
+    }
+    
     var body: some View {
         
-        VStack(spacing: 20) {
-            FeaturePlaceholderView(
-                icon: "terminal",
-                title: "API Debugger",
-                message: "Execute REST APIs and inspect responses."
-            )
+        ScrollView {
             
-            NavigationLink(
-                "Create API Request",
-                value: AppRoute.apiRequestDetail
-            )
-            .buttonStyle(.borderedProminent)
+            VStack(alignment: .leading, spacing: 24) {
+                // Request Section
+                
+                VStack(alignment: .leading, spacing: 12) {
+                    
+                    Text("Request")
+                        .font(.title3)
+                        .fontWeight(.bold)
+                    
+                    RequestEditorView(viewModel: viewModel)
+                }
+                
+                Divider()
+                
+                // Response Section
+                
+                ResponseViewerView(viewModel: viewModel)
+                
+            }
+            .padding()
         }
         .navigationTitle("API Debugger")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
-#Preview {
-    NavigationStack {
-        APIDebuggerView()
-            .navigationDestination(for: AppRoute.self) { route in
-                AppRouteDestinationView(route: route)
-            }
-    }
-}

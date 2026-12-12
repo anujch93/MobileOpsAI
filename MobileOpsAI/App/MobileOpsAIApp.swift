@@ -14,7 +14,9 @@ struct MobileOpsAIApp: App {
     
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            MainTabView(
+                apiClient: container.apiClient
+            )
                 .environment(container.appCoordinator)
         }
     }

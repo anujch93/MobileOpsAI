@@ -14,7 +14,7 @@ final class AppContainer {
     let apiClient: APIClient
     
     init() {
-        self.appCoordinator = AppCoordinator()
+        appCoordinator = AppCoordinator()
         apiClient = APIClient(
             configuration: .development,
             httpClient: URLSessionHTTPClient()

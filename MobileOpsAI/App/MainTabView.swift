@@ -10,6 +10,7 @@ import SwiftUI
 struct MainTabView: View {
     
     @Environment(AppCoordinator.self) private var coordinator
+    let apiClient: APIClient
     
     private var selectedTabBinding: Binding<AppTab> {
         Binding(
@@ -56,7 +57,7 @@ struct MainTabView: View {
             NavigationStack(
                 path: coordinator.coordinator(for: .apiDebugger).pathBinding
             ) {
-                APIDebuggerView()
+                APIDebuggerView(apiClient: apiClient)
                     .navigationDestination(for: AppRoute.self) { route in
                         AppRouteDestinationView(route: route)
                     }
@@ -89,6 +90,11 @@ struct MainTabView: View {
 }
 
 #Preview {
-    MainTabView()
-        .environment(AppCoordinator())
+    MainTabView(
+        apiClient: APIClient(
+            configuration: .development,
+            httpClient: URLSessionHTTPClient()
+        )
+    )
+    .environment(AppCoordinator())
 }

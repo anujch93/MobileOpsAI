@@ -59,3 +59,14 @@ Objective: Build a reusable, testable HTTP networking layer using Swift 6 and Sw
 
 Expected outcome: A configurable API client, request abstraction, HTTP error handling, dependency injection and unit tests.
 
+# M5 Implementation
+---
+
+| **File** |  **Responsibility** |
+| --- | --- |
+| APIDebuggerRequest.swift |  Builds dynamic HTTP requests|
+| APIDebuggerViewModel.swift |  Manages request execution and UI state|
+| APIDebuggerView.swift |  Main debugger screen|
+| RequestEditorView.swift | Request configuration UI |
+|  ResponseViewerView.swift|  Response inspection UI|
+| HTTPResponse.swift |  Structured HTTP response|

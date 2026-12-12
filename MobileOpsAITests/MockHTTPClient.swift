@@ -17,6 +17,6 @@ struct MockHTTPClient: HTTPClient {
     }
     
     func send(_ request: URLRequest) async throws -> HTTPResponse {
-        response
+        return response
     }
 }
