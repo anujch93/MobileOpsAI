@@ -76,4 +76,90 @@ final class MobileOpsAIUITests: XCTestCase {
         app.buttons["View Sample Incident"].tap()
         XCTAssertTrue(app.navigationBars["Incident Details"].exists)
     }
+    
+    // HTTP method, URL, headers, body and Send controls are visible
+    @MainActor
+    func testAPIDebuggerRequestEditorIsDisplayed() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["API Debugger"].tap()
+        
+        XCTAssertTrue(app.textFields["apiDebugger.urlField"].waitForExistence(timeout: 5), "Request URL field should be visible")
+        
+        XCTAssertTrue(app.buttons["apiDebugger.sendButton"].exists, "Send button should be visible")
+        
+        XCTAssertTrue(app.textViews["apiDebugger.headersField"].exists, "Headers editor should be visible")
+        
+        XCTAssertTrue(app.textViews["apiDebugger.bodyField"].exists, "Request body editor should be visible")
+    }
+    
+    // A GET request can be submitted and its response displayed
+    @MainActor
+    func testAPIDebuggerCanExecuteGETRequest() {
+        let app = XCUIApplication()
+        app.launch()
+        
+        app.tabBars.buttons["API Debugger"].tap()
+        
+        let urlField = app.textFields["apiDebugger.urlField"]
+        XCTAssertTrue(urlField.waitForExistence(timeout: 5))
+        
+        urlField.tap()
+        urlField.press(forDuration: 1.0)
+        
+        //Replace the url with a pridictable GET endpoints.
+        if app.menuItems["Select All"].waitForExistence(timeout: 2) {
+            app.menuItems["Select All"].tap()
+        }
+        
+        urlField.typeText("https://jsonplaceholder.typicode.com/todos/1")
+        app.buttons["apiDebugger.sendButton"].tap()
+        
+        let responseStatus = app.staticTexts["apiDebugger.responseStatus"]
+        
+        XCTAssertTrue(responseStatus.waitForExistence(timeout: 15), "Response status should appear after executing the request")
+        
+        XCTAssertTrue(responseStatus.label.contains("200"), "Expected HTTP 200 response")
+    }
+    
+    @MainActor
+    func testAPIDebuggerShowsResponseBody() {
+        let app = XCUIApplication()
+        app.launch()
+        
+        app.tabBars.buttons["API Debugger"].tap()
+        
+        let sendButton = app.buttons["apiDebugger.sendButton"]
+        XCTAssertTrue(sendButton.waitForExistence(timeout: 5))
+        sendButton.tap()
+        
+        let responseStatus = app.staticTexts["apiDebuger.responseStatus"]
+        
+        XCTAssertTrue(responseStatus.waitForExistence(timeout: 15), "Response status should be displayed")
+        
+        let responseBody = app.staticTexts["apiDebugger.responseBody"]
+        
+        XCTAssertTrue(responseBody.waitForExistence(timeout: 5), "Response body should be displayed")
+    }
+    
+    
+    // User can select another HTTP method
+    @MainActor
+    func testAPIDebuggerCanChangeHTTPMethod() {
+        let app = XCUIApplication()
+        app.launch()
+        
+        app.tabBars.buttons["API Debugger"].tap()
+        
+        let methodPicker = app.buttons["apiDebugger.methodPicker"]
+        
+        XCTAssertTrue(methodPicker.waitForExistence(timeout: 5), "HTTP method picker should be visible")
+        
+        methodPicker.tap()
+        
+        XCTAssertTrue(app.buttons["POST"].waitForExistence(timeout: 3))
+        app.buttons["POST"].tap()
+        
+        XCTAssertTrue(methodPicker.label.contains("POST"), "Selected HTTP method should be POST")
+    }
 }
