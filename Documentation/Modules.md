@@ -70,3 +70,8 @@ Expected outcome: A configurable API client, request abstraction, HTTP error han
 | RequestEditorView.swift | Request configuration UI |
 |  ResponseViewerView.swift|  Response inspection UI|
 | HTTPResponse.swift |  Structured HTTP response|
+
+# M6 : Python FastAPI backend
+--
+ We'll build the backend foundation that our iOS app will eventually use for incident management, LLM integration, MCP tools, and agent orchestration.
+
