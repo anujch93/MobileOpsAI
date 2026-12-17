@@ -1,5 +1,12 @@
-# macOS & Xcode
+
+# ==========================================
+# macOS
+# ==========================================
 .DS_Store
+
+# ==========================================
+# Xcode
+# ==========================================
 build/
 DerivedData/
 *.moved-aside
@@ -8,7 +15,53 @@ DerivedData/
 *.dSYM
 *.xcuserstate
 *.xcuserdatad/
+xcuserdata/
 
+# ==========================================
 # Dependency managers
+# ==========================================
 .build/
 Pods/
+
+# ==========================================
+# Python
+# ==========================================
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution and packaging
+dist/
+build/
+*.egg-info/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Type checking
+.mypy_cache/
+
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+.env
+.env.*
+
+# Allow example environment files
+!.env.example
+
+# ==========================================
+# SQLite database
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3

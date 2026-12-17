@@ -73,5 +73,12 @@ Expected outcome: A configurable API client, request abstraction, HTTP error han
 
 # M6 : Python FastAPI backend
 --
- We'll build the backend foundation that our iOS app will eventually use for incident management, LLM integration, MCP tools, and agent orchestration.
+We'll build the backend foundation that our iOS app will eventually use for incident management, LLM integration, MCP tools, and agent orchestration.
 
+Step	-> Scope	-> What we'll implement
+M6.1	-> Environment setup	-> Python, virtual environment, dependencies, FastAPI
+M6.2	-> Database	-> SQLite, SQLAlchemy, Incident model
+M6.3	-> Data layer	-> Pydantic schemas, Repository pattern
+M6.4	-> Business/API layer	-> Incident service and CRUD endpoints
+M6.5	-> Testing	-> Error handling, pytest, API tests
+M6.6	-> Integration	-> Connect iOS, documentation, Git
