@@ -28,7 +28,7 @@ We'll use it to:
 """
 SessionLocal = sessionmaker(
     bind=engine,
-    autocomit=False,
+    autocommit=False,
     autoflush=False
 )
 

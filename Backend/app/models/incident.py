@@ -25,7 +25,7 @@ class Incident(Base):
         nullable=False
     )
 
-    severaty: Mapped[str] = mapped_column(
+    severity: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         default="medium"
@@ -54,6 +54,6 @@ class Incident(Base):
         return (
             f"Incident(id={self.id},"
             f"title={self.title!r},"
-            f"severity={self.severaty!r},"
+            f"severity={self.severity!r},"
             f"status={self.status!r})"
         )
